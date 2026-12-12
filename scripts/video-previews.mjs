@@ -13,11 +13,11 @@ const outputRoot = path.join(root, "public", "assets", "works");
 const sources = [
   ["video-production-01", "视频制作", "商业视频制作项目 01.mp4", "video-production"],
   ["video-production-02", "视频制作", "社交媒体短视频项目 02.mp4", "video-production"],
-  ["video-production-03", "视频制作", "品牌视觉包装项目 02.mp4", "video-production"],
+  ["video-production-03", "视频制作", "活动影像记录项目 03.mp4", "video-production"],
   ["video-production-04", "视频制作", "三岔湖-终.mp4", "video-production"],
   ["video-production-05", "视频制作", "白鹤滩-1.mp4", "video-production"],
   ["video-packaging-01", "视频制作", "视频包装与节奏设计 01.mp4", "video-packaging"],
-  ["video-packaging-02", "视频制作", "活动影像记录项目 03.mp4", "video-packaging"]
+  ["video-packaging-02", "视频制作", "品牌视觉包装项目 02.mp4", "video-packaging"]
 ];
 // Some portfolio items need a deliberate opening excerpt instead of the
 // default content-aware segment selection. Keep this configuration explicit

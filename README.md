@@ -74,6 +74,14 @@ npm run assets:videos
 
 运行 `npm run content:generate` 会生成 `content-draft.json` 和 `content-review.md`。两者只用于本地开发审核，含原始路径和 `needsReview` 信息，绝不在前台展示或提交到公开仓库。
 
+## 个人发展与本地简历
+
+主导航的「个人发展」通往 `/timeline/`。密码在浏览器中解密时间轴、简历首页预览和 PDF。刷新同一标签页可继续查看，点击「重新锁定」会清除本次访问密钥。
+
+本机原始 Word 文件放在 `嵌入素材/`，A4 下载稿放在 `private/development/resume.pdf`。更新简历时，从本机 Word 导出新的 PDF 到这个位置，按需修改同目录 `profile.json` 中的时间轴和简历说明，运行 `npm run development:pack` 并输入访问密码。此维护命令使用本机 Poppler 的 `pdftoppm` 生成首页预览。重新构建或重启本地开发服务即可查看。
+
+打包命令只写入本机的 `public/development.local.enc.json`。上述私有目录和本机加密包都已被 Git 忽略。普通检出使用 `public/development.enc.json` 中的既有时间轴与空白 A4 模板。本机构建的 `out/` 会包含本机加密包，仅供本地预览。向 GitHub 发布或部署到 Render 须由项目所有者另行指定。
+
 ## 联系方式
 
 在 `src/config/site.ts` 中统一维护网站名称、描述、邮箱、微信二维码、GitHub Pages 地址和仓库地址。当前配置已指向 `Ralphyaorong/Ralphyaorong`。

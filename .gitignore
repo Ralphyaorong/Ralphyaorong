@@ -1,6 +1,11 @@
 node_modules/
 .next/
 out/
+/private/development/
+/嵌入素材/
+/RalphStudio.rar
+/ChatGPT 图像 *.png
+/public/development.local.enc.json
 AI 工作流/
 IP案例/
 备用/

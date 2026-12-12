@@ -112,23 +112,29 @@ async function createQrCrop(source, destination) {
   mapping.push({ source: relative(source), website: `/${path.relative(path.join(root, "public"), destination).split(path.sep).join("/")}`, transformation: "cropped-to-qr" });
 }
 
-await fs.rm(publicAssets, { recursive: true, force: true });
-await fs.mkdir(publicAssets, { recursive: true });
-
-const [hero] = await sourceList(sources.home);
-if (hero) await createImage(hero, path.join(publicAssets, "home", "hero.webp"), 2400);
-
-const [wechatQr] = await sourceList(sources.contact);
-if (wechatQr) await createQrCrop(wechatQr, path.join(publicAssets, "contact", "wechat-qr.png"));
-
-const photoFiles = await sourceList(sources.photography);
-for (const [index, file] of photoFiles.entries()) await createImage(file, path.join(publicAssets, "works", "photography", `photo-${String(index + 1).padStart(2, "0")}.webp`), 1600);
-
 const workflowGroups = [
   ["content-production", ["内容生产协同工作流 01-1.png", "内容生产协同工作流 02-2.png", "内容生产协同工作流 03-3.png"]],
   ["media-operations", ["Ralph全媒体运营中心01-1.png", "Ralph全媒体运营中心01-2.png", "Ralph全媒体运营中心01-3.png"]],
   ["content-compliance", ["全媒体内容发布前合规审查工作台01-1.png", "全媒体内容发布前合规审查工作台01-2.png", "全媒体内容发布前合规审查工作台01-3.png"]]
 ];
+// A checkout can contain finished website assets without the original media.
+// Resolve all required inputs before clearing the existing website assets.
+const [hero] = await sourceList(sources.home);
+const [wechatQr] = await sourceList(sources.contact);
+const photoFiles = await sourceList(sources.photography);
+const ipFiles = await sourceList(sources.ip);
+const livestreamFiles = await sourceList(sources.livestream);
+for (const [, filenames] of workflowGroups) {
+  for (const filename of filenames) await fs.access(path.join(root, "AI 工作流", filename));
+}
+
+await fs.rm(publicAssets, { recursive: true, force: true });
+await fs.mkdir(publicAssets, { recursive: true });
+
+if (hero) await createImage(hero, path.join(publicAssets, "home", "hero.webp"), 2400);
+if (wechatQr) await createQrCrop(wechatQr, path.join(publicAssets, "contact", "wechat-qr.png"));
+for (const [index, file] of photoFiles.entries()) await createImage(file, path.join(publicAssets, "works", "photography", `photo-${String(index + 1).padStart(2, "0")}.webp`), 1600);
+
 for (const [group, filenames] of workflowGroups) {
   for (const [index, filename] of filenames.entries()) {
     const source = path.join(root, "AI 工作流", filename);
@@ -136,10 +142,8 @@ for (const [group, filenames] of workflowGroups) {
   }
 }
 
-const ipFiles = await sourceList(sources.ip);
 for (const [index, file] of ipFiles.entries()) await createImage(file, path.join(publicAssets, "cases", "ip-projects", `project-${String(index + 1).padStart(2, "0")}.webp`), 1600);
 
-const livestreamFiles = await sourceList(sources.livestream);
 for (const [index, file] of livestreamFiles.entries()) {
   const workTarget = path.join(publicAssets, "works", "livestream", `scene-${String(index + 1).padStart(2, "0")}.webp`);
   const caseTarget = path.join(publicAssets, "cases", "livestream", `scene-${String(index + 1).padStart(2, "0")}.webp`);
